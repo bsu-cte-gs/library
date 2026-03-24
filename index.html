@@ -239,6 +239,14 @@ document.addEventListener("keydown", function(event) {
 
 // Auto-load default program
 loadProgram("PhD EM");
+  // Listen for messages from searchbar.html
+window.addEventListener("message", function(event) {
+  if (event.data && event.data.program) {
+    // Call your existing loadProgram function
+    loadProgram(event.data.program);
+  }
+});
+
 </script>
 
 </body>
