@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Programs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 20px;
+    }
+    input, button {
+      padding: 8px;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <input type="text" id="programInput" placeholder="Enter program name">
+  <button onclick="searchProgram()">Search</button>
+
+  <script>
+    function searchProgram() {
+      const programName = document.getElementById("programInput").value;
+      if (programName) {
+        // Send message to parent page (index.html) to load program
+        window.parent.postMessage({ program: programName }, "*");
+      }
+    }
+  </script>
+</body>
+</html>
