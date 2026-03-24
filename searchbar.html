@@ -6,13 +6,30 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #eef2f7;
+      background: #eef2f7; /* soft pastel background */
       margin: 0;
       padding: 20px;
+      text-align: center;
     }
-    input, button {
+    input {
       padding: 8px;
-      margin-right: 5px;
+      font-size: 16px;
+      width: 250px;
+      border: 1px solid #aaa;
+      border-radius: 6px;
+    }
+    button {
+      padding: 8px 14px;
+      font-size: 16px;
+      margin-left: 6px;
+      border: none;
+      border-radius: 6px;
+      background: #4a90e2;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #357ab8;
     }
   </style>
 </head>
@@ -22,7 +39,7 @@
 
   <script>
     function searchProgram() {
-      const programName = document.getElementById("programInput").value;
+      const programName = document.getElementById("programInput").value.trim();
       if (programName) {
         // Send message to parent page (index.html) to load program
         window.parent.postMessage({ program: programName }, "*");
